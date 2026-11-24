@@ -56,3 +56,12 @@ class Block(pg.sprite.Sprite):
             return False
         return True
     
+class Tetromino:
+    def __init__(self, tetris, current=True):
+        self.tetris = tetris
+        self.shape = random.choice(list(TETROMINOES.keys()))
+        self.image = random.choice(tetris.app.images)
+        self.blocks = [Block(self, pos) for pos in TETROMINOES[self.shape]]
+        self.landing = False
+        self.current = current
+        
