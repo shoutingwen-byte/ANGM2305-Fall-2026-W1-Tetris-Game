@@ -92,4 +92,15 @@ class Tetris:
             for y in range(FIELD_H):
                 pg.draw.rect(self.app.screen, 'black', (x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE), 1)
 
-    
+    def update(self):
+        trigger = [self.app.anim_trigger, self.app.fast_anim_trigger][self.speed_up]
+        if trigger:
+            self.check_full_lines()
+            self.tetromino.update()
+            self.check_tetromino_landing()
+            self.get_score()
+        self.sprite_group.update()
+
+    def draw(self):
+        self.draw_grid()
+        self.sprite_group.draw(self.app.screen)
