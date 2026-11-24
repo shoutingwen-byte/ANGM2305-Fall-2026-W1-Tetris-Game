@@ -37,4 +37,15 @@ class Block(pg.sprite.Sprite):
             else:
                 self.kill()
 
-    
+    def rotate(self, pivot_pos):
+        translated = self.pos - pivot_pos
+        rotated = translated.rotate(90)
+        return rotated + pivot_pos
+
+    def set_rect_pos(self):
+        pos = [self.next_pos, self.pos][self.tetromino.current]
+        self.rect.topleft = pos * TILE_SIZE
+
+    def update(self):
+        self.is_alive()
+        self.set_rect_pos()
