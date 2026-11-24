@@ -19,4 +19,15 @@ class Text:
         self.font.render_to(self.app.screen, (WIN_W * 0.64, WIN_H * 0.67), text='score', fgcolor='orange', size=TILE_SIZE * 1.4, bgcolor='black')
         self.font.render_to(self.app.screen, (WIN_W * 0.64, WIN_H * 0.8), text=f'{self.app.tetris.score}', fgcolor='white', size=TILE_SIZE * 1.8)
 
-    
+class Tetris:
+    def __init__(self, app):
+        self.app = app
+        self.sprite_group = pg.sprite.Group()
+        self.field_array = self.get_field_array()
+        self.tetromino = Tetromino(self)
+        self.next_tetromino = Tetromino(self, current=False)
+        self. speed_up =False
+        self.score = 0
+        self.full_lines = 0
+        self.points_per_lines = {0: 0, 1: 100, 2: 300, 3: 700, 4: 1500}
+        
