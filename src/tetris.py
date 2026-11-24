@@ -77,4 +77,19 @@ class Tetris:
                 self.tetromino = self.next_tetromino
                 self.next_tetromino = Tetromino(self, current=False)
 
-            
+    def control(self, pressed_key):
+        if pressed_key == pg.K_LEFT:
+            self.tetromino.move(direction='left')
+        elif pressed_key == pg.K_RIGHT:
+            self.tetromino.move(direction='right')
+        elif pressed_key == pg.K_UP:
+            self.tetromino.rotate()
+        elif pressed_key == pg.K_DOWN:
+            self.speed_up = True
+
+    def draw_grid(self):
+        for x in range(FIELD_W):
+            for y in range(FIELD_H):
+                pg.draw.rect(self.app.screen, 'black', (x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE), 1)
+
+    
