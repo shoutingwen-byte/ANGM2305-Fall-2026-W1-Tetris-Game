@@ -11,4 +11,10 @@ class Block(pg.sprite.Sprite):
         super()._init_(tetromino.tetris.sprite_group)
         self.image = tetromino.image
         self. rect = self.image.get_rect()
+
+        self.sfx_image = self.image.copy()
+        self.sfx_image.set_alpha(110)
+        self.sfx_speed = random.uniform(0.2, 0.6)
+        self.sfx_cycles = random.randrange(6, 8)
+        self.cycle_counter = 0
         
