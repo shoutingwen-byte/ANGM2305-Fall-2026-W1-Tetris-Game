@@ -17,4 +17,24 @@ class Block(pg.sprite.Sprite):
         self.sfx_speed = random.uniform(0.2, 0.6)
         self.sfx_cycles = random.randrange(6, 8)
         self.cycle_counter = 0
-        
+
+    def sfx_end_time(self):
+        if self.tetromino.tetris.app.anim_trigger:
+            self.cycle_counter +=1
+            if self.cycle_counter > self.sfx_cycles:
+                self.cycle_counter = 0
+                return True
+
+    def sfx_run(self):
+        self.image = self.sfx_image
+        self.pos.y -= self.sfx_speed
+        self.image = pg.transform.rotate(self.image, pg.time.get_ticks() * self.sfx_speed)
+
+    def is_alive(self):
+        if not self.alive:
+            if not self.sfx_end_time():
+                self.sfx_run()
+            else:
+                self.kill()
+
+    
