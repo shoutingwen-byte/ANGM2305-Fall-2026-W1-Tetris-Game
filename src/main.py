@@ -4,7 +4,7 @@ import sys
 import pathlib
 
 class App:
-    def _init_(self):
+    def __init__(self):
         pg.init()
         pg.display.set_caption('Tetris')
         self.screen = pg.display.set_mode(WIN_RES)
@@ -22,7 +22,7 @@ class App:
     
     def set_timer(self):
         self.user_event = pg.USEREVENT + 0
-        self.fast_user_event = pg.USEREVEMT + 1
+        self.fast_user_event = pg.USEREVENT + 1
         self.anim_trigger = False
         self.fast_anim_trigger = False
         pg.time.set_timer(self.user_event, ANIM_TIME_INTERVAL)
@@ -36,13 +36,13 @@ class App:
         self.screen.fill(color=BG_COLOR)
         self.screen.fill(color=FIELD_COLOR, rect=(0, 0, *FIELD_RES))
         self.tetris.draw()
-        self.texr.draw()
+        self.text.draw()
         pg.display.flip()
 
     def check_events(self):
         self.anim_trigger = False
-        self.fast_user_trigger = False
-        for event in pg.event.fet():
+        self.fast_anim_trigger = False
+        for event in pg.event.get():
             if event.type == pg.QUIT or (event.type == pg.KEYDOWN and event.key == pg.K_ESCAPE):
                 pg.quit()
                 sys.exit()
@@ -60,7 +60,6 @@ class App:
             self.draw()
 
 
-if __name__ == '_main_':
+if __name__ == '__main__':
     app = App()
     app.run()
-    

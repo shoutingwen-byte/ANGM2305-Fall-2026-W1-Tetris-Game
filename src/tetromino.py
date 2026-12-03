@@ -2,15 +2,15 @@ from settings import *
 import random
 
 class Block(pg.sprite.Sprite):
-    def _init_(self, tetromino, pos):
+    def __init__(self, tetromino, pos):
         self.tetromino = tetromino
         self.pos = vec(pos) + INIT_POS_OFFSET
         self.next_pos = vec(pos) + NEXT_POS_OFFSET
         self.alive = True
 
-        super()._init_(tetromino.tetris.sprite_group)
+        super().__init__(tetromino.tetris.sprite_group)
         self.image = tetromino.image
-        self. rect = self.image.get_rect()
+        self.rect = self.image.get_rect()
 
         self.sfx_image = self.image.copy()
         self.sfx_image.set_alpha(110)
@@ -50,7 +50,7 @@ class Block(pg.sprite.Sprite):
         self.is_alive()
         self.set_rect_pos()
 
-    def is_collide(self. pos):
+    def is_collide(self, pos):
         x, y = int(pos.x), int(pos.y)
         if 0 <= x < FIELD_W and y < FIELD_H and (y < 0 or not self.tetromino.tetris.field_array[y][x]):
             return False
@@ -88,4 +88,3 @@ class Tetromino:
 
     def update(self):
         self.move(direction='down')
-        
