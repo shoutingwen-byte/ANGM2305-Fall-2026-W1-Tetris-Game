@@ -39,4 +39,17 @@ class App:
         self.texr.draw()
         pg.display.flip()
 
-    
+    def check_events(self):
+        self.anim_trigger = False
+        self.fast_user_trigger = False
+        for event in pg.event.fet():
+            if event.type == pg.QUIT or (event.type == pg.KEYDOWN and event.key == pg.K_ESCAPE):
+                pg.quit()
+                sys.exit()
+            elif event.type == pg.KEYDOWN:
+                self.tetris.control(pressed_key=event.key)
+            elif event.type == self.user_event:
+                self.anim_trigger = True
+            elif event.type == self.fast_user_event:
+                self.fast_anim_trigger = True
+                
