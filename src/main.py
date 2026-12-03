@@ -6,6 +6,15 @@ import pathlib
 class App:
     def __init__(self):
         pg.init()
+        pg.mixer.init()
+
+        pg.mixer.music.load(str(BASE_DIR / 'assets' / 'music' / 'background.mp3'))
+        pg.mixer.music.set_volume(0.3)
+        pg.mixer.music.play(-1)
+        self.line_clear_sound = pg.mixer.Sound(str(BASE_DIR / 'assets' / 'music' / 'line_clear.mp3'))
+        self.game_over_sound = pg.mixer.Sound(str(BASE_DIR / 'assets' / 'music' / 'game_over.mp3'))
+        self.line_clear_sound.set_volume(0.6)
+        self.game_over_sound.set_volume(0.7)
         pg.display.set_caption('Tetris')
         self.screen = pg.display.set_mode(WIN_RES)
         self.clock = pg.time.Clock()

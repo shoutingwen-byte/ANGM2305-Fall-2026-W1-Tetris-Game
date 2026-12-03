@@ -40,12 +40,14 @@ class Tetris:
 
     def check_full_lines(self):
         row = FIELD_H - 1
+        lines_cleared = 0
+
         for y in range(FIELD_H - 1, -1, -1):
             for x in range(FIELD_W):
                 self.field_array[row][x] = self.field_array[y][x]
 
                 if self.field_array[y][x]:
-                    self.field_array[row][x].pos = vec(x, y)
+                    self.field_array[row][x].pos = vec(x, row)
 
             if sum(map(bool, self.field_array[y])) < FIELD_W:
                 row -= 1
@@ -54,7 +56,11 @@ class Tetris:
                     self.field_array[row][x].alive = False
                     self.field_array[row][x] = 0
 
+                lines_cleared += 1
                 self.full_lines += 1
+
+        if lines_cleared > 0:
+            self.app.line_clear_sound.play()
 
     def put_tetromino_blocks_in_array(self):
         for block in self.tetromino.blocks:
@@ -70,6 +76,8 @@ class Tetris:
         if self.tetromino.landing:
             if self.is_game_over():
                 self.game_over = True
+                pg.mixer.music.stop()
+                self.app.game_over_sound.play()
             else:
                 self.speed_up = False
                 self.put_tetromino_blocks_in_array()
@@ -78,9 +86,9 @@ class Tetris:
                 self.next_tetromino = Tetromino(self, current=False)
 
     def control(self, pressed_key):
-        if self.game_over:
-            if pressed_key == pg.K_RETURN:
-                self.__init__(self.app)
+        if pressed_key == pg.K_RETURN:
+            self.__init__(self.app)
+            pg.mixer.music.play(-1)
             return
 
         if pressed_key == pg.K_LEFT:
