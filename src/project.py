@@ -1,5 +1,5 @@
-
 from main import App
+import pygame as pg
 
 
 def initialize_game():
@@ -11,13 +11,16 @@ def run_game(app):
 
 
 def quit_game():
-    import pygame as pg
     pg.quit()
 
 
 def main():
     app = initialize_game()
-    run_game(app)
+
+    try:
+        run_game(app)
+    finally:
+        quit_game()
 
 
 if __name__ == '__main__':
