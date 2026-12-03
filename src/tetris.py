@@ -86,15 +86,12 @@ class Tetris:
                 self.next_tetromino = Tetromino(self, current=False)
 
     def control(self, pressed_key):
-        if pressed_key == pg.K_RETURN:
-            self.__init__(self.app)
-            pg.mixer.music.play(-1)
+        if self.game_over:
+            if pressed_key == pg.K_RETURN:
+                self.__init__(self.app)
+                pg.mixer.music.play(-1)
             return
-
-        if pressed_key == pg.K_LEFT:
-            self.tetromino.move(direction='left')
-        elif pressed_key == pg.K_RIGHT:
-            self.tetromino.move(direction='right')
+        
         elif pressed_key == pg.K_UP:
             self.tetromino.rotate()
         elif pressed_key == pg.K_DOWN:

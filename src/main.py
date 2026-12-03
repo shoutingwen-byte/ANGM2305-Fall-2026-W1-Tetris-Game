@@ -7,7 +7,6 @@ class App:
     def __init__(self):
         pg.init()
         pg.mixer.init()
-
         pg.mixer.music.load(str(BASE_DIR / 'assets' / 'music' / 'background.mp3'))
         pg.mixer.music.set_volume(0.3)
         pg.mixer.music.play(-1)
@@ -18,6 +17,10 @@ class App:
         pg.display.set_caption('Tetris')
         self.screen = pg.display.set_mode(WIN_RES)
         self.clock = pg.time.Clock()
+        self.move_delay = 150
+        self.move_interval = 50
+        self.move_timer = 0
+        self.last_direction = None
         self.set_timer()
         self.images = self.load_images()
         self.tetris = Tetris(self)
@@ -51,6 +54,7 @@ class App:
     def check_events(self):
         self.anim_trigger = False
         self.fast_anim_trigger = False
+
         for event in pg.event.get():
             if event.type == pg.QUIT or (event.type == pg.KEYDOWN and event.key == pg.K_ESCAPE):
                 pg.quit()
@@ -61,6 +65,32 @@ class App:
                 self.anim_trigger = True
             elif event.type == self.fast_user_event:
                 self.fast_anim_trigger = True
+
+        keys = pg.key.get_pressed()
+
+        if not self.tetris.game_over:
+            direction = None
+
+            if keys[pg.K_LEFT]:
+                direction = 'left'
+            elif keys[pg.K_RIGHT]:
+                direction = 'right'
+
+            if direction:
+                now = pg.time.get_ticks()
+
+                if direction != self.last_direction:
+                    self.tetris.tetromino.move(direction=direction)
+                    self.last_direction = direction
+                    self.move_timer = now + self.move_delay
+
+                elif now >= self.move_timer:
+                    self.tetris.tetromino.move(direction=direction)
+                    self.move_timer = now + self.move_interval
+            else:
+                self.last_direction = None
+
+            self.tetris.speed_up = keys[pg.K_DOWN]
 
     def run(self):
         while True:
