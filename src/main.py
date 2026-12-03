@@ -20,3 +20,23 @@ class App:
         images = [pg.transform.scale(image, (TILE_SIZE, TILE_SIZE)) for image in images]
         return images
     
+    def set_timer(self):
+        self.user_event = pg.USEREVENT + 0
+        self.fast_user_event = pg.USEREVEMT + 1
+        self.anim_trigger = False
+        self.fast_anim_trigger = False
+        pg.time.set_timer(self.user_event, ANIM_TIME_INTERVAL)
+        pg.time.set_timer(self.fast_user_event, FAST_ANIM_TIME_INTERVAL)
+
+    def update(self):
+        self.tetris.update()
+        self.clock.tick(FPS)
+
+    def draw(self):
+        self.screen.fill(color=BG_COLOR)
+        self.screen.fill(color=FIELD_COLOR, rect=(0, 0, *FIELD_RES))
+        self.tetris.draw()
+        self.texr.draw()
+        pg.display.flip()
+
+    
