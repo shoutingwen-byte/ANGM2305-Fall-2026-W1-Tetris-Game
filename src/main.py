@@ -15,7 +15,11 @@ class App:
         self.line_clear_sound.set_volume(0.6)
         self.game_over_sound.set_volume(0.7)
         pg.display.set_caption('Tetris')
-        self.screen = pg.display.set_mode(WIN_RES)
+        display_info = pg.display.Info()
+        scale = min((display_info.current_w - 80) / WIN_W, (display_info.current_h - 180) / WIN_H)
+        window_size = (int(WIN_W * scale), int(WIN_H * scale))
+        self.screen = pg.Surface(WIN_RES)
+        self.window = pg.display.set_mode(window_size, pg.RESIZABLE)
         self.clock = pg.time.Clock()
         self.move_delay = 150
         self.move_interval = 50
@@ -25,6 +29,7 @@ class App:
         self.images = self.load_images()
         self.tetris = Tetris(self)
         self.text = Text(self)
+
 
     def load_images(self):
         files = [item for item in pathlib.Path(SPRIE_DIR_PATH).rglob('*.png') if item.is_file()]
@@ -47,8 +52,14 @@ class App:
     def draw(self):
         self.screen.fill(color=BG_COLOR)
         self.screen.fill(color=FIELD_COLOR, rect=(0, 0, *FIELD_RES))
+
         self.tetris.draw()
         self.text.draw()
+
+        window_surface = pg.display.get_surface()
+        scaled_surface = pg.transform.smoothscale(self.screen, window_surface.get_size())
+
+        window_surface.blit(scaled_surface, (0, 0))
         pg.display.flip()
 
     def check_events(self):
